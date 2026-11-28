@@ -1,0 +1,9 @@
+resultados/
+resumen/
+piloto/
+datos/
+registros/
+__pycache__/
+*.pyc
+LEEME_material_trasladado.txt
+*.docx

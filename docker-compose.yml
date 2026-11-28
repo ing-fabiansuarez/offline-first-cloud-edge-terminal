@@ -1,0 +1,82 @@
+# Terminales en la red "lan"; Nube en "wan". La compuerta une ambas y limita el enlace externo.
+# Variables: CORRIDA_DIR (carpeta de resultados), MODO (c1, c2, c3), GENERAR_EVENTOS (0 o 1), SEMILLA.
+x-nodo: &nodo
+  image: evaluacion-arquitectura
+  cap_add: [NET_ADMIN]
+  volumes:
+    - ${CORRIDA_DIR:-./datos}:/datos
+
+services:
+  compuerta:
+    <<: *nodo
+    build: .
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    command: ["sleep", "infinity"]
+    networks:
+      lan: {ipv4_address: 10.10.0.2}
+      wan: {ipv4_address: 10.20.0.2}
+
+  nube:
+    <<: *nodo
+    depends_on: [compuerta]
+    environment:
+      RUTA_DESTINO: 10.10.0.0/24
+      RUTA_VIA: 10.20.0.2
+      TLS_CERT: /app/cert.pem
+      TLS_KEY: /app/clave.pem
+    command: ["sh", "red/entrada.sh", "python", "src/nube.py"]
+    networks:
+      wan: {ipv4_address: 10.20.0.10}
+
+  broker:
+    image: eclipse-mosquitto:2
+    profiles: [c3]
+    volumes:
+      - ./red/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    networks:
+      lan: {ipv4_address: 10.10.0.3}
+
+  borde:
+    <<: *nodo
+    profiles: [c3]
+    depends_on: [broker, nube]
+    environment:
+      RUTA_DESTINO: 10.20.0.0/24
+      RUTA_VIA: 10.10.0.2
+      LAN_LIMITE: "1"
+      URL_NUBE: https://nube:8443
+      CA_CERT: /app/cert.pem
+    extra_hosts: ["nube:10.20.0.10"]
+    command: ["sh", "red/entrada.sh", "python", "src/borde.py"]
+    networks:
+      lan: {ipv4_address: 10.10.0.4}
+
+  terminal:
+    <<: *nodo
+    depends_on: [nube]
+    environment:
+      RUTA_DESTINO: 10.20.0.0/24
+      RUTA_VIA: 10.10.0.2
+      MODO: ${MODO:-c3}
+      GENERAR_EVENTOS: ${GENERAR_EVENTOS:-1}
+      SEMILLA: ${SEMILLA:-0}
+      RESPALDO_DIRECTO: ${RESPALDO_DIRECTO:-0}
+      URL_NUBE: https://nube:8443
+      URL_BORDE: http://borde:8080
+      CA_CERT: /app/cert.pem
+    extra_hosts: ["nube:10.20.0.10"]
+    command: ["sh", "red/entrada.sh", "python", "src/terminal.py"]
+    networks: [lan]
+
+networks:
+  lan:
+    internal: true
+    ipam:
+      config:
+        - {subnet: 10.10.0.0/24, ip_range: 10.10.0.128/25}
+  wan:
+    internal: true
+    ipam:
+      config:
+        - {subnet: 10.20.0.0/24}
