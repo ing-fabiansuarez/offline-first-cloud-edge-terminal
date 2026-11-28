@@ -69,14 +69,18 @@ services:
     command: ["sh", "red/entrada.sh", "python", "src/terminal.py"]
     networks: [lan]
 
+# internal: false a propósito (28/11/2026). Desde Docker 28, una red "internal" descarta en el anfitrión todo
+# paquete cuyo origen o destino esté fuera de su subred, y eso bloquea el paso LAN -> compuerta -> WAN
+# (comprobado con Docker 29.1: el Borde no llegaba a la Nube). Los nodos siguen yendo a la otra red solo por la
+# compuerta, porque entrada.sh fija esa ruta, que es más específica que la salida por defecto del anfitrión.
 networks:
   lan:
-    internal: true
+    internal: false
     ipam:
       config:
         - {subnet: 10.10.0.0/24, ip_range: 10.10.0.128/25}
   wan:
-    internal: true
+    internal: false
     ipam:
       config:
         - {subnet: 10.20.0.0/24}
