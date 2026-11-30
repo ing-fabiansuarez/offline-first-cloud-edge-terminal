@@ -183,9 +183,17 @@ def s4(m):
 
 def s5(m):
     time.sleep(60)  # que haya eventos confirmados
-    consulta = "SELECT datos FROM eventos WHERE sync_status = 'SINCRONIZADO_NUBE'"
-    confirmados = m.inspeccionar({"c": ["/datos/terminales/*/cola.db", consulta]})["c"]
-    lote = [fila[0] for filas in confirmados.values() for fila in filas][:20]  # eventos en texto JSON
+    # Con Borde, el Terminal deja sus eventos en SINCRONIZADO_EDGE (no ve la confirmación de la Nube), así que
+    # "ya confirmados" se toma de la Nube: eventos de un mismo Terminal que ya están en nube.db.
+    consulta = "SELECT event_id, datos FROM eventos WHERE sync_status IN ('SINCRONIZADO_EDGE', 'SINCRONIZADO_NUBE')"
+    r = m.inspeccionar({"c": ["/datos/terminales/*/cola.db", consulta],
+                        "n": ["/datos/nube.db", "SELECT DISTINCT event_id FROM eventos"]})
+    en_nube = {fila[0] for filas in r["n"].values() for fila in filas}
+    lote = []
+    for filas in r["c"].values():
+        lote = [datos for event_id, datos in filas if event_id in en_nube][:20]  # eventos en texto JSON
+        if len(lote) == 20:
+            break
     reenvio = (
         "import json, os; from red import post_json, BusMqtt\n"
         f"lote = [json.loads(x) for x in json.loads({json.dumps(json.dumps(lote))})]\n"

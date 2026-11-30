@@ -69,12 +69,38 @@ def crear_servidor(puerto, directorio_modelos, almacen, certificado=None, clave=
             self.end_headers()
             self.wfile.write(respuesta)
 
-    servidor = ThreadingHTTPServer(("0.0.0.0", puerto), Manejador)
     if certificado:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         ctx.load_cert_chain(certificado, clave)
-        servidor.socket = ctx.wrap_socket(servidor.socket, server_side=True)
-    return servidor, Manejador
+        return ServidorTLS(("0.0.0.0", puerto), Manejador, ctx), Manejador
+    return ThreadingHTTPServer(("0.0.0.0", puerto), Manejador), Manejador
+
+
+ESPERA_CONEXION_S = 60  # sin progreso en una conexión durante este tiempo, se cierra
+
+
+class ServidorTLS(ThreadingHTTPServer):
+    """HTTPS con el saludo TLS en el hilo de cada conexión y con límite de tiempo.
+
+    Antes (versión 7a43dbc) se envolvía el socket que escucha, y el saludo ocurría dentro de accept(), en el
+    hilo principal y sin límite: un corte de red a mitad de un saludo dejaba a la Nube sin aceptar conexiones
+    el resto de la corrida. Corregido el 30/11/2026.
+    """
+
+    def __init__(self, direccion, manejador, ctx):
+        self.ctx = ctx
+        super().__init__(direccion, manejador)
+
+    def finish_request(self, request, client_address):  # corre en el hilo de la conexión
+        request.settimeout(ESPERA_CONEXION_S)
+        try:
+            conexion = self.ctx.wrap_socket(request, server_side=True)
+        except OSError:  # incluye ssl.SSLError y el tiempo agotado: se descarta solo esta conexión
+            return
+        try:
+            self.RequestHandlerClass(conexion, client_address, self)
+        finally:
+            conexion.close()
 
 
 def principal():
