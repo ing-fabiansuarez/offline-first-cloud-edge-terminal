@@ -182,18 +182,24 @@ def s4(m):
 
 
 def s5(m):
-    time.sleep(60)  # que haya eventos confirmados
     # Con Borde, el Terminal deja sus eventos en SINCRONIZADO_EDGE (no ve la confirmación de la Nube), así que
-    # "ya confirmados" se toma de la Nube: eventos de un mismo Terminal que ya están en nube.db.
+    # "ya confirmados" se toma de la Nube: 20 eventos de un mismo Terminal que ya están en nube.db.
+    # Cada Terminal genera unos 6 eventos por minuto: se espera hasta que alguno tenga 20 (máximo 10 min).
     consulta = "SELECT event_id, datos FROM eventos WHERE sync_status IN ('SINCRONIZADO_EDGE', 'SINCRONIZADO_NUBE')"
-    r = m.inspeccionar({"c": ["/datos/terminales/*/cola.db", consulta],
-                        "n": ["/datos/nube.db", "SELECT DISTINCT event_id FROM eventos"]})
-    en_nube = {fila[0] for filas in r["n"].values() for fila in filas}
     lote = []
-    for filas in r["c"].values():
-        lote = [datos for event_id, datos in filas if event_id in en_nube][:20]  # eventos en texto JSON
-        if len(lote) == 20:
-            break
+
+    def buscar():
+        nonlocal lote
+        r = m.inspeccionar({"c": ["/datos/terminales/*/cola.db", consulta],
+                            "n": ["/datos/nube.db", "SELECT DISTINCT event_id FROM eventos"]})
+        en_nube = {fila[0] for filas in r["n"].values() for fila in filas}
+        for filas in r["c"].values():
+            lote = [datos for event_id, datos in filas if event_id in en_nube][:20]  # eventos en texto JSON
+            if len(lote) == 20:
+                return True
+        return False
+
+    m.esperar(buscar, 600, 15)
     reenvio = (
         "import json, os; from red import post_json, BusMqtt\n"
         f"lote = [json.loads(x) for x in json.loads({json.dumps(json.dumps(lote))})]\n"
