@@ -1,4 +1,4 @@
-Grafo base de E6 (opcional)
-Si Sofía envía el grafo real del proyecto (55 conceptos y 84 relaciones), se guarda aquí como grafo_base.json,
-con el formato {concepto: [prerrequisitos]}. e6_grafo.py y correr_todo.sh lo detectan solos.
-Si no está, E6 se mide solo con grafos sintéticos (84, 1.000, 10.000 y 100.000 relaciones) y así se reporta.
+E6 base graph (optional)
+To evaluate a real curriculum graph, save it here as grafo_base.json with the format
+{concept: [prerequisites]}. e6_grafo.py and correr_todo.sh detect it automatically.
+Without it, E6 uses only synthetic graphs (84, 1,000, 10,000 and 100,000 relations), as in the article.
