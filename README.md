@@ -2,7 +2,8 @@
 
 Code, testbed and experimental data for the article *"Experimental evaluation of an offline-first
 cloud–edge–terminal architecture for adaptive learning in low-connectivity territories"*
-(F.-E. Suárez-Carvajal, Universidad Autónoma de Bucaramanga; submitted to *The Journal of Supercomputing*).
+(F.-E. Suárez-Carvajal and J.-G. Maradey-Lazaro, Universidad Autónoma de Bucaramanga; submitted to
+*The Journal of Supercomputing*).
 
 The code comments and some file names are in Spanish (*Nube* = Cloud, *Borde* = Edge, *Terminal* = terminal).
 
