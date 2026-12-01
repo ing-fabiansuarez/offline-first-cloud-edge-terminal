@@ -1,7 +1,7 @@
 # Offline-first cloud–edge–terminal architecture: code, testbed and data
 
-Code, testbed and experimental data for the article *"Experimental evaluation of an offline-first
-cloud–edge–terminal architecture for adaptive learning in low-connectivity territories"*
+Code, testbed and experimental data for the article *"Offline-first cloud–edge synchronisation and model distribution for low-connectivity schools:
+an emulation-based evaluation"*
 (F.-E. Suárez-Carvajal and J.-G. Maradey-Lazaro, Universidad Autónoma de Bucaramanga; submitted to
 *The Journal of Supercomputing*).
 
