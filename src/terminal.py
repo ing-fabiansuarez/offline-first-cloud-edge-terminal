@@ -6,7 +6,7 @@ import threading
 import time
 
 from adaptacion import calcular_perfil, siguiente_concepto
-from colas import SINCRONIZADO_EDGE, SINCRONIZADO_NUBE, Cola, crear_evento
+from colas import SINCRONIZADO_EDGE, SINCRONIZADO_NUBE, Cola, crear_evento, tope_reintento_desde_entorno
 from modelos import AlmacenModelos, ModeloRechazado
 from red import BusMqtt, ErrorRed, Registro, get_json, post_json
 
@@ -149,7 +149,7 @@ def principal():
     os.makedirs(base, exist_ok=True)
     bus = BusMqtt(os.environ.get("BROKER", "broker"), nodo) if modo == "c3" else None
     terminal = Terminal(
-        nodo, modo, Cola(os.path.join(base, "cola.db")) if modo != "c1" else None,
+        nodo, modo, Cola(os.path.join(base, "cola.db"), espera_max=tope_reintento_desde_entorno()) if modo != "c1" else None,
         AlmacenModelos(os.path.join(base, "modelos"), int(os.environ.get("RAM_MB", "8192"))),
         url_nube=os.environ.get("URL_NUBE"), url_borde=os.environ.get("URL_BORDE"), bus=bus,
         registro=Registro(os.path.join(datos, f"medidas_{nodo}.csv"), nodo),

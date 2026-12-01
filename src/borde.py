@@ -5,7 +5,7 @@ import threading
 import time
 from http.server import ThreadingHTTPServer
 
-from colas import PENDIENTE_NUBE, SINCRONIZADO_NUBE, Cola
+from colas import PENDIENTE_NUBE, SINCRONIZADO_NUBE, Cola, tope_reintento_desde_entorno
 from modelos import AlmacenModelos, ManejadorModelos, ModeloRechazado, publicar
 from red import BusMqtt, ErrorRed, Registro, get_json, post_json
 
@@ -106,7 +106,7 @@ def principal():
     nodo = "borde"
     servir = os.path.join(datos, "borde_servir")
     os.makedirs(servir, exist_ok=True)
-    cola = Cola(os.path.join(datos, "borde.db"))
+    cola = Cola(os.path.join(datos, "borde.db"), espera_max=tope_reintento_desde_entorno())
     servidor, _ = crear_servidor_lan(8080, servir, cola)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     borde = Borde(

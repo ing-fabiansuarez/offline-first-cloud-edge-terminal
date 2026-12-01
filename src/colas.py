@@ -1,5 +1,6 @@
 """Cola local persistente con los estados de sincronización del artículo (Tabla 6)."""
 import json
+import os
 import random
 import sqlite3
 import threading
@@ -24,6 +25,14 @@ def crear_evento(device_id, secuencia, payload, prioridad=1):
         "prioridad": prioridad,
         "payload": payload,
     }
+
+
+def tope_reintento_desde_entorno(defecto=60.0):
+    """Tope de la espera entre reintentos (s). TOPE_REINTENTO_S permite cambiarlo en la campaña de sensibilidad."""
+    valor = float(os.environ.get("TOPE_REINTENTO_S", defecto))
+    if valor <= 0:
+        raise ValueError("TOPE_REINTENTO_S debe ser positivo")
+    return valor
 
 
 class Cola:

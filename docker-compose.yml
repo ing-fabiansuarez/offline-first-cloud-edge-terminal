@@ -45,6 +45,7 @@ services:
       RUTA_DESTINO: 10.20.0.0/24
       RUTA_VIA: 10.10.0.2
       LAN_LIMITE: "1"
+      TOPE_REINTENTO_S: ${TOPE_REINTENTO_S:-60}
       URL_NUBE: https://nube:8443
       CA_CERT: /app/cert.pem
     extra_hosts: ["nube:10.20.0.10"]
@@ -62,6 +63,7 @@ services:
       GENERAR_EVENTOS: ${GENERAR_EVENTOS:-1}
       SEMILLA: ${SEMILLA:-0}
       RESPALDO_DIRECTO: ${RESPALDO_DIRECTO:-0}
+      TOPE_REINTENTO_S: ${TOPE_REINTENTO_S:-60}
       URL_NUBE: https://nube:8443
       URL_BORDE: http://borde:8080
       CA_CERT: /app/cert.pem

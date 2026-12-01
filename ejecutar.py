@@ -108,6 +108,8 @@ def main():
     p.add_argument("--modelo-archivo", help="archivo de modelo real para E1; si se da, reemplaza a --modelo-mb")
     p.add_argument("--espera-max", type=int, default=3600, help="segundos máximos de espera al final")
     p.add_argument("--salida", default="resultados")
+    p.add_argument("--tope-reintento", type=float, default=60.0,
+                   help="tope en segundos de la espera entre reintentos (campaña de sensibilidad)")
     args = p.parse_args()
     if args.experimento == "e1" and args.config == "c1":
         p.error("E1 no aplica a C1")
@@ -126,6 +128,7 @@ def main():
         MODO=args.config,
         SEMILLA=f"{nombre}",
         GENERAR_EVENTOS="0" if args.experimento == "e1" else "1",
+        TOPE_REINTENTO_S=str(args.tope_reintento),
     )
     try:
         compose("up", "-d", "--scale", f"terminal={args.n}")
@@ -140,6 +143,9 @@ def main():
     if args.experimento == "e1":
         resultado["artefacto_bytes"] = os.path.getsize(os.path.join(corrida, "modelo.bin"))
         resultado["artefacto_origen"] = os.path.basename(args.modelo_archivo) if args.modelo_archivo else "aleatorio"
+    resultado["tope_reintento_s"] = args.tope_reintento
+    if args.experimento == "e1" and not args.modelo_archivo:
+        resultado["modelo_mb"] = args.modelo_mb
     resultado["version_codigo"] = sh("git", "rev-parse", "--short", "HEAD", capturar=True) if os.path.isdir(os.path.join(BASE, ".git")) else "sin_git"
     temporal = os.path.join(corrida, "metricas.tmp")  # metricas.json solo aparece cuando está completo
     with open(temporal, "w", encoding="utf-8") as f:
