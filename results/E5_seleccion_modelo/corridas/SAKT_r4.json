@@ -1,0 +1,65 @@
+{
+  "modelo": "SAKT",
+  "rep": 4,
+  "semilla": 44,
+  "n_items": 188,
+  "estudiantes": {
+    "entreno": 15342,
+    "validacion": 1705,
+    "prueba": 4262
+  },
+  "pares": {
+    "entreno": 106967,
+    "prueba": 29695
+  },
+  "historial": [
+    {
+      "epoca": 1,
+      "auc_validacion": 0.7618186012714093
+    },
+    {
+      "epoca": 2,
+      "auc_validacion": 0.7979070634842798
+    },
+    {
+      "epoca": 3,
+      "auc_validacion": 0.8102673994062001
+    },
+    {
+      "epoca": 4,
+      "auc_validacion": 0.8157615527955848
+    },
+    {
+      "epoca": 5,
+      "auc_validacion": 0.8188559322033898
+    },
+    {
+      "epoca": 6,
+      "auc_validacion": 0.8279375336204258
+    },
+    {
+      "epoca": 7,
+      "auc_validacion": 0.8246102259589808
+    },
+    {
+      "epoca": 8,
+      "auc_validacion": 0.8227246958930328
+    },
+    {
+      "epoca": 9,
+      "auc_validacion": 0.8272962379300814
+    }
+  ],
+  "entrenamiento_s": 9.37792084800003,
+  "auc": 0.8443445600433338,
+  "accuracy": 0.9624515911769658,
+  "auc_int8": 0.8442987278172178,
+  "bytes_float32": 276835,
+  "bytes_int8": 254097,
+  "torch": "2.5.1+cpu",
+  "archivo_int8": "SAKT_r4_int8.pt",
+  "bytes_archivo_int8": 254744,
+  "latencia_p50_ms": 0.20467750005082053,
+  "latencia_p95_ms": 0.27618900003290037,
+  "ram_pico_mb": 327.328125
+}

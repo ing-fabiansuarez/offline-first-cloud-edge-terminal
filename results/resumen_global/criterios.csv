@@ -1,0 +1,19 @@
+﻿criterio;condicion;estado;corridas_a_revisar
+Integridad de datos;M5 = 0 y M6 = 0 en C3;Cumple;
+Función local;M3 = 100 % en C2 y C3;Cumple;
+Beneficio del Borde;Beneficio del Borde: M1_distribucion_s, e1, P1, n=10;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e1, P1, n=10;Cumple;
+Beneficio del Borde;Beneficio del Borde: M1_distribucion_s, e1, P1, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e1, P1, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M1_distribucion_s, e1, P2, n=10;No cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e1, P2, n=10;Cumple;
+Beneficio del Borde;Beneficio del Borde: M1_distribucion_s, e1, P2, n=30;No cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e1, P2, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M1_distribucion_s, e1, P3, n=10;No cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e1, P3, n=10;Cumple;
+Beneficio del Borde;Beneficio del Borde: M1_distribucion_s, e1, P3, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e1, P3, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e2, P1, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e2, P2, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e2, P3, n=30;Cumple;
+Beneficio del Borde;Beneficio del Borde: M2_trafico_externo_bytes, e3, P1, n=30;Cumple;

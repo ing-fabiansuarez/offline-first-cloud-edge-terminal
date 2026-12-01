@@ -1,0 +1,26 @@
+{
+  "modelo": "HDC",
+  "rep": 3,
+  "semilla": 33,
+  "n_items": 188,
+  "estudiantes": {
+    "entreno": 15342,
+    "validacion": 1705,
+    "prueba": 4262
+  },
+  "pares": {
+    "entreno": 106967,
+    "prueba": 29695
+  },
+  "entrenamiento_s": 132.6827139750003,
+  "auc": 0.6337917717415151,
+  "accuracy": 0.9176965819161474,
+  "auc_int8": 0.6428152491503387,
+  "bytes_float32": 811008,
+  "bytes_int8": 786432,
+  "archivo_int8": "HDC_r3_int8.npz",
+  "bytes_archivo_int8": 787448,
+  "latencia_p50_ms": 0.14060350008548994,
+  "latencia_p95_ms": 0.3191179998793814,
+  "ram_pico_mb": 289.703125
+}

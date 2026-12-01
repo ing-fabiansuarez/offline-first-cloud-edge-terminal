@@ -1,0 +1,97 @@
+{
+  "fecha": "2026-11-28T20:58:05+0000",
+  "datos": "OULAD",
+  "particion": {
+    "estudiantes": {
+      "entreno": 15342,
+      "validacion": 1705,
+      "prueba": 4262
+    },
+    "pares": {
+      "entreno": 106967,
+      "prueba": 29695
+    },
+    "n_items": 188
+  },
+  "regla_seleccion": {
+    "ram_pico_max_mb": 4096,
+    "latencia_p50_max_ms": 100,
+    "margen_auc": 0.01
+  },
+  "resumen": {
+    "DKT": {
+      "repeticiones": 5,
+      "auc": 0.8444498259231228,
+      "auc_ric": 0.001968080719979448,
+      "auc_int8": 0.8445783670547872,
+      "auc_int8_ric": 0.002218515094558615,
+      "accuracy": 0.961912779929281,
+      "accuracy_ric": 0.0007408654655666203,
+      "entrenamiento_s": 11.011848974999793,
+      "entrenamiento_s_ric": 1.9922830559999056,
+      "latencia_p50_ms": 0.15603400015606894,
+      "latencia_p50_ms_ric": 0.003437000032135984,
+      "latencia_p95_ms": 0.24485199992341222,
+      "latencia_p95_ms_ric": 0.0158969996846281,
+      "bytes_float32": 440516,
+      "bytes_float32_ric": 0.0,
+      "bytes_int8": 188476,
+      "bytes_int8_ric": 0.0,
+      "bytes_archivo_int8": 188848,
+      "bytes_archivo_int8_ric": 0.0,
+      "ram_pico_mb": 374.9296875,
+      "ram_pico_mb_ric": 3.66015625
+    },
+    "HDC": {
+      "repeticiones": 5,
+      "auc": 0.6514209029306155,
+      "auc_ric": 0.014914775288828674,
+      "auc_int8": 0.6458393202538338,
+      "auc_int8_ric": 0.009403599102782545,
+      "accuracy": 0.9266543189089073,
+      "accuracy_ric": 0.011483414716282225,
+      "entrenamiento_s": 132.48082423699998,
+      "entrenamiento_s_ric": 0.0545554909999737,
+      "latencia_p50_ms": 0.11714900006154494,
+      "latencia_p50_ms_ric": 0.02087400025629904,
+      "latencia_p95_ms": 0.3191179998793814,
+      "latencia_p95_ms_ric": 0.07678300016777939,
+      "bytes_float32": 811008,
+      "bytes_float32_ric": 0.0,
+      "bytes_int8": 786432,
+      "bytes_int8_ric": 0.0,
+      "bytes_archivo_int8": 787448,
+      "bytes_archivo_int8_ric": 0.0,
+      "ram_pico_mb": 289.703125,
+      "ram_pico_mb_ric": 0.7421875
+    },
+    "SAKT": {
+      "repeticiones": 5,
+      "auc": 0.8418846119683882,
+      "auc_ric": 0.005185597744840509,
+      "auc_int8": 0.8419281059715646,
+      "auc_int8_ric": 0.0051424552392301814,
+      "accuracy": 0.9621485098501431,
+      "accuracy_ric": 0.00010102710894088762,
+      "entrenamiento_s": 12.322857526999996,
+      "entrenamiento_s_ric": 4.194651625000006,
+      "latencia_p50_ms": 0.20467750005082053,
+      "latencia_p50_ms_ric": 0.004405000026963535,
+      "latencia_p95_ms": 0.2731409999796597,
+      "latencia_p95_ms_ric": 0.013820999811287038,
+      "bytes_float32": 276835,
+      "bytes_float32_ric": 0.0,
+      "bytes_int8": 254097,
+      "bytes_int8_ric": 0.0,
+      "bytes_archivo_int8": 254744,
+      "bytes_archivo_int8_ric": 0.0,
+      "ram_pico_mb": 319.4453125,
+      "ram_pico_mb_ric": 3.53125
+    }
+  },
+  "modelo_elegido": "DKT",
+  "motivo": "AUC INT8 a menos del margen: se elige el archivo más pequeño",
+  "archivo_para_E1": "modelo_seleccionado.pt",
+  "bytes_archivo_para_E1": 188848,
+  "rep_exportada": 1
+}

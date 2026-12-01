@@ -1,0 +1,61 @@
+{
+  "modelo": "DKT",
+  "rep": 5,
+  "semilla": 55,
+  "n_items": 188,
+  "estudiantes": {
+    "entreno": 15342,
+    "validacion": 1705,
+    "prueba": 4262
+  },
+  "pares": {
+    "entreno": 106967,
+    "prueba": 29695
+  },
+  "historial": [
+    {
+      "epoca": 1,
+      "auc_validacion": 0.8103654744603643
+    },
+    {
+      "epoca": 2,
+      "auc_validacion": 0.8271097467286026
+    },
+    {
+      "epoca": 3,
+      "auc_validacion": 0.8239298302707169
+    },
+    {
+      "epoca": 4,
+      "auc_validacion": 0.8266419398651319
+    },
+    {
+      "epoca": 5,
+      "auc_validacion": 0.8311408543526007
+    },
+    {
+      "epoca": 6,
+      "auc_validacion": 0.8241950787126608
+    },
+    {
+      "epoca": 7,
+      "auc_validacion": 0.8265397783503776
+    },
+    {
+      "epoca": 8,
+      "auc_validacion": 0.8282890621052851
+    }
+  ],
+  "entrenamiento_s": 10.26260428500018,
+  "auc": 0.8451400601653799,
+  "accuracy": 0.9628556996127294,
+  "auc_int8": 0.8453462975416505,
+  "bytes_float32": 440516,
+  "bytes_int8": 188476,
+  "torch": "2.5.1+cpu",
+  "archivo_int8": "DKT_r5_int8.pt",
+  "bytes_archivo_int8": 188848,
+  "latencia_p50_ms": 0.15919650013529463,
+  "latencia_p95_ms": 0.24937899979704525,
+  "ram_pico_mb": 376.796875
+}

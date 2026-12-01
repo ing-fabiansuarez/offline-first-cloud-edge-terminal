@@ -1,0 +1,10 @@
+﻿escenario;resultado;duracion_s;error;criterio
+S1;PASA;196.8;;"Terminal sin Internet con Borde: durante un corte WAN de 120 s, M3 = 1 y los eventos llegan al Borde (crece SINCRONIZADO_EDGE en los Terminales); al volver, M5 = 0 y M6 = 0."
+S2;PASA;226.5;;"Terminal sin acceso al Borde: durante un corte de la LAN del Borde de 120 s, M3 = 1 y los eventos se acumulan en los Terminales; al volver, M5 = 0 y M6 = 0."
+S3;PASA;416.6;;"Borde sin Internet: durante un corte WAN de 300 s el Borde acumula eventos PENDIENTE_NUBE; al volver los envía, M5 = 0, M6 = 0 y se mide M4."
+S4;PASA;207.0;;Transferencia interrumpida: un corte WAN de 30 s a los 5 s de publicar un modelo de 20 MiB no deja ninguna activación con huella distinta y, al volver, todos los Terminales activan el modelo.
+S5;PASA;322.6;;Evento enviado dos veces: reenviar 20 eventos ya confirmados, dos veces directo a la Nube y una por el Borde, no crea filas nuevas: M6 = 0 y la Nube registra los reenvíos en 'repetidos'.
+S6;PASA;249.5;;"Descarga incompleta: con v1 activa, un corte WAN de 60 s durante la descarga de v2 (20 MiB) mantiene M7 = 100 % con v1 en todas las muestras y deja un archivo parcial en el Borde; al volver, todos activan v2."
+S7;PASA;94.7;;Versión incompatible: una versión que pide 65 536 MB de RAM se rechaza en el Borde y ningún nodo la activa (M7 = 100 % con la versión anterior).
+S8;PASA;168.1;;"Sin Borde con RESPALDO_DIRECTO=1: al detener el Borde, los Terminales envían directo a la Nube tras la espera de 30 s; los eventos nuevos llegan, M6 = 0, y al reanudar el Borde M5 = 0."
+S9;PASA;46.6;;"Coincidencia del perfil: 30 respuestas de un estudiante en el Terminal 1; el Terminal 2 trae el historial desde el Borde y calcula exactamente el mismo perfil."

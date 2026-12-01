@@ -1,0 +1,7 @@
+﻿corrida;experimento;config;perfil;n;rep;corte;duracion_corte_s;eventos_hasta_fin;pendientes;M4_s
+e3_c2_P1_n30_r1;e3;c2;P1;30;1;1;3599.8;7306;0;72.76
+e3_c2_P1_n30_r2;e3;c2;P1;30;2;1;3599.7;7435;0;72.57
+e3_c2_P1_n30_r3;e3;c2;P1;30;3;1;3600.4;7278;0;74.33
+e3_c3_P1_n30_r1;e3;c3;P1;30;1;1;3599.8;7321;0;70.81
+e3_c3_P1_n30_r2;e3;c3;P1;30;2;1;3600.2;7387;0;70.94
+e3_c3_P1_n30_r3;e3;c3;P1;30;3;1;3601.3;7363;0;70.93

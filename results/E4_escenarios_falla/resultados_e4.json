@@ -1,0 +1,259 @@
+[
+  {
+    "escenario": "S1",
+    "criterio": "Terminal sin Internet con Borde: durante un corte WAN de 120 s, M3 = 1 y los eventos llegan al Borde (crece SINCRONIZADO_EDGE en los Terminales); al volver, M5 = 0 y M6 = 0.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 196.8,
+    "medidas": {
+      "edge_antes": 12,
+      "edge_durante": [
+        13,
+        25,
+        31,
+        34,
+        39,
+        44,
+        51,
+        57,
+        69,
+        79,
+        88,
+        102
+      ],
+      "pendientes_borde_al_volver": 91,
+      "colas_vaciadas": true,
+      "generados": 102,
+      "operaciones": 102,
+      "M3_disponibilidad_local": 1.0,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 0,
+      "M4_recuperacion_s": 32.689218044281006
+    }
+  },
+  {
+    "escenario": "S2",
+    "criterio": "Terminal sin acceso al Borde: durante un corte de la LAN del Borde de 120 s, M3 = 1 y los eventos se acumulan en los Terminales; al volver, M5 = 0 y M6 = 0.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 226.5,
+    "medidas": {
+      "locales_antes": 0,
+      "locales_durante": [
+        6,
+        9,
+        17,
+        24,
+        28,
+        38,
+        49,
+        55,
+        57,
+        68,
+        72,
+        80
+      ],
+      "colas_vaciadas": true,
+      "generados": 93,
+      "operaciones": 93,
+      "M3_disponibilidad_local": 1.0,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 0,
+      "M4_recuperacion_s": 63.492154359817505
+    }
+  },
+  {
+    "escenario": "S3",
+    "criterio": "Borde sin Internet: durante un corte WAN de 300 s el Borde acumula eventos PENDIENTE_NUBE; al volver los envía, M5 = 0, M6 = 0 y se mide M4.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 416.6,
+    "medidas": {
+      "pendientes_borde_durante": [
+        6,
+        14,
+        22,
+        28,
+        31,
+        41,
+        45,
+        55,
+        63,
+        68,
+        77,
+        83,
+        92,
+        99,
+        105,
+        111,
+        116,
+        121,
+        125,
+        133,
+        137,
+        146,
+        153,
+        159,
+        162,
+        171,
+        178,
+        187,
+        192,
+        193
+      ],
+      "colas_vaciadas": true,
+      "generados": 208,
+      "operaciones": 208,
+      "M3_disponibilidad_local": 1.0,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 0,
+      "M4_recuperacion_s": 71.64218759536743
+    }
+  },
+  {
+    "escenario": "S4",
+    "criterio": "Transferencia interrumpida: un corte WAN de 30 s a los 5 s de publicar un modelo de 20 MiB no deja ninguna activación con huella distinta y, al volver, todos los Terminales activan el modelo.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 207.0,
+    "medidas": {
+      "activos_v1": 10,
+      "huellas_correctas": 10,
+      "generados": 0,
+      "operaciones": 0,
+      "M3_disponibilidad_local": null,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 0,
+      "terminales_con_modelo": 10,
+      "M1_distribucion_s": 160.45665407180786
+    }
+  },
+  {
+    "escenario": "S5",
+    "criterio": "Evento enviado dos veces: reenviar 20 eventos ya confirmados, dos veces directo a la Nube y una por el Borde, no crea filas nuevas: M6 = 0 y la Nube registra los reenvíos en 'repetidos'.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 322.6,
+    "medidas": {
+      "eventos_reenviados": 20,
+      "colas_vaciadas": true,
+      "generados": 183,
+      "operaciones": 183,
+      "M3_disponibilidad_local": null,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 40
+    }
+  },
+  {
+    "escenario": "S6",
+    "criterio": "Descarga incompleta: con v1 activa, un corte WAN de 60 s durante la descarga de v2 (20 MiB) mantiene M7 = 100 % con v1 en todas las muestras y deja un archivo parcial en el Borde; al volver, todos activan v2.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 249.5,
+    "medidas": {
+      "v1_en_todos_antes": true,
+      "muestras_durante_corte": [
+        {
+          "m7": 1.0,
+          "parcial_en_borde": true
+        },
+        {
+          "m7": 1.0,
+          "parcial_en_borde": true
+        },
+        {
+          "m7": 1.0,
+          "parcial_en_borde": true
+        },
+        {
+          "m7": 1.0,
+          "parcial_en_borde": true
+        },
+        {
+          "m7": 1.0,
+          "parcial_en_borde": true
+        },
+        {
+          "m7": 1.0,
+          "parcial_en_borde": true
+        }
+      ],
+      "v2_en_todos_al_final": true,
+      "generados": 0,
+      "operaciones": 0,
+      "M3_disponibilidad_local": null,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 0,
+      "terminales_con_modelo": 10,
+      "M1_distribucion_s": 192.04138612747192
+    }
+  },
+  {
+    "escenario": "S7",
+    "criterio": "Versión incompatible: una versión que pide 65 536 MB de RAM se rechaza en el Borde y ningún nodo la activa (M7 = 100 % con la versión anterior).",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 94.7,
+    "medidas": {
+      "rechazos_en_borde": 7,
+      "M7_version_correcta": 1.0
+    }
+  },
+  {
+    "escenario": "S8",
+    "criterio": "Sin Borde con RESPALDO_DIRECTO=1: al detener el Borde, los Terminales envían directo a la Nube tras la espera de 30 s; los eventos nuevos llegan, M6 = 0, y al reanudar el Borde M5 = 0.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 168.1,
+    "medidas": {
+      "eventos_directos_a_nube": 59,
+      "retenidos_en_borde_detenido": 0,
+      "colas_vaciadas_al_reanudar": true,
+      "generados": 98,
+      "operaciones": 98,
+      "M3_disponibilidad_local": null,
+      "M5_perdidos": 0,
+      "M6_duplicados": 0,
+      "reenvios_detectados": 0
+    }
+  },
+  {
+    "escenario": "S9",
+    "criterio": "Coincidencia del perfil: 30 respuestas de un estudiante en el Terminal 1; el Terminal 2 trae el historial desde el Borde y calcula exactamente el mismo perfil.",
+    "terminales": 10,
+    "resultado": "PASA",
+    "error": null,
+    "duracion_s": 46.6,
+    "medidas": {
+      "historial_completo_en_borde": true,
+      "perfil_terminal_1": {
+        "c1": 0.7358189475499999,
+        "c2": 0.7689649999999999,
+        "c3": 0.4549999999999999,
+        "c4": 0.6375015034999999,
+        "c5": 0.77705
+      },
+      "perfil_terminal_2": {
+        "c1": 0.7358189475499999,
+        "c2": 0.7689649999999999,
+        "c3": 0.4549999999999999,
+        "c4": 0.6375015034999999,
+        "c5": 0.77705
+      }
+    }
+  }
+]
