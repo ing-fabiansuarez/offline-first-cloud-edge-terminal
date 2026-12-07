@@ -38,6 +38,11 @@ The **raw data** (per-run SQLite databases of cloud, edge and terminals, per-ter
 counters; about 1.2 GB) are distributed as a release asset of this repository:
 `resultados_4931V64_20261201_1201.tar.gz`.
 
+A **sensitivity campaign** (code `0708ac5`, 1-2 Dec 2026, 100 runs; `correr_sensibilidad.sh`) varied the artefact
+size in E1 (1 and 5 MiB) and the retry cap in E2 (15 and 30 s, set with `--tope-reintento` / `TOPE_REINTENTO_S`).
+Its processed results are in `results/sensitivity/` and its raw data, without the random artefact copies, in
+release `v1.1-sens-0708ac5`. Analysis: `analysis/analisis_sensibilidad.py`.
+
 The column `M4_recuperacion_s_DEFINICION_ANTIGUA` in E2/E3 is the original recovery metric (last event
 received minus end of the last outage). It measures remaining session length and is **not** used in the article.
 The article uses `M4_corregida_*.csv` (see `recalcular_m4.py`).
