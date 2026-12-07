@@ -2,8 +2,8 @@
 
 Code, testbed and experimental data for the article *"An offline-first cloud–edge–terminal architecture for synchronisation and model distribution in
 low-connectivity schools"*
-(F.-E. Suárez-Carvajal and J.-G. Maradey-Lazaro, Universidad Autónoma de Bucaramanga; submitted to
-*The Journal of Supercomputing*).
+(F.-E. Suárez-Carvajal, J. M. Ortiz de Lazcano Lobato, R. Benítez Rochel and J.-G. Maradey-Lazaro;
+Universidad Autónoma de Bucaramanga and Universidad de Málaga; to be submitted to *The Journal of Supercomputing*).
 
 The code comments and some file names are in Spanish (*Nube* = Cloud, *Borde* = Edge, *Terminal* = terminal).
 
