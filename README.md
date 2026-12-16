@@ -47,6 +47,14 @@ The column `M4_recuperacion_s_DEFINICION_ANTIGUA` in E2/E3 is the original recov
 received minus end of the last outage). It measures remaining session length and is **not** used in the article.
 The article uses `M4_corregida_*.csv` (see `recalcular_m4.py`).
 
+## Commit identifiers
+
+The history of this repository was rewritten on 16 Dec 2026 to edit commit messages only; no file changed.
+Commits up to `df769fd` (the code of the main campaign) keep their original identifiers. The code of the
+sensitivity campaign, recorded as `0708ac5` in its raw data and logs, is now commit `81c7a3e`; both have the
+same tree (`647c063f3c200b9357c29c26ca9877a01258db2e`), so the files are identical. Release `v1.1-sens-0708ac5`
+points to the processed results of that campaign.
+
 ## Reproducing the experiments
 
 Requirements: Linux (or WSL2) with Docker Engine and Compose, `tc netem` support in the kernel, about 16 GB of RAM,
