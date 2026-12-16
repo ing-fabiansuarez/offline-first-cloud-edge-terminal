@@ -13,7 +13,7 @@ mal()  { echo "  [FALTA] $*"; fallas=$((fallas+1)); }
 
 echo "== 1. Ubicación"
 case "$(pwd)" in
-    *OneDrive*|/mnt/*) mal "la carpeta está en $(pwd). Cópiala a un disco de Linux, por ejemplo ~/corridas_nbt (ver INICIO_OTRO_EQUIPO.md)";;
+    *OneDrive*|/mnt/*) mal "la carpeta está en $(pwd). Cópiala a un disco de Linux, por ejemplo ~/corridas_nbt";;
     *) bien "carpeta local: $(pwd)";;
 esac
 

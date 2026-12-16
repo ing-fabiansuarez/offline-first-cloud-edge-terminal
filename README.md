@@ -49,11 +49,18 @@ The article uses `M4_corregida_*.csv` (see `recalcular_m4.py`).
 
 ## Commit identifiers
 
-The history of this repository was rewritten on 16 Dec 2026 to edit commit messages only; no file changed.
-Commits up to `df769fd` (the code of the main campaign) keep their original identifiers. The code of the
-sensitivity campaign, recorded as `0708ac5` in its raw data and logs, is now commit `81c7a3e`; both have the
-same tree (`647c063f3c200b9357c29c26ca9877a01258db2e`), so the files are identical. Release `v1.1-sens-0708ac5`
-points to the processed results of that campaign.
+The history of this repository was rewritten on 16 Dec 2026. Commit messages were edited and an internal
+setup note for preparing the second computer, not used by the code, was removed from the early commits. No
+source code, script or result changed. The raw data, the logs and the article cite the original identifiers,
+which correspond to these commits:
+
+| Original | Current | Role |
+|---|---|---|
+| `7a43dbc` | `a8e60aa` | Code of the discarded first campaign; E5 and E6 |
+| `df769fd` | `dfc244f` | Code of the main campaign (E1–E4) |
+| `0708ac5` | `184a087` | Code of the sensitivity campaign (same tree, `647c063f3c200b9357c29c26ca9877a01258db2e`) |
+
+Releases `v1.0-df769fd` and `v1.1-sens-0708ac5` keep their names and hold the raw data of each campaign.
 
 ## Reproducing the experiments
 
